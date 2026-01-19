@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>South Asian Success - Break Through The Career Ceiling</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --noir-black: #0a0a0a;
+            --noir-charcoal: #1a1a1a;
+            --psychedelic-pink: #ff006e;
+            --psychedelic-cyan: #00f5ff;
+            --psychedelic-yellow: #ffbe0b;
+            --psychedelic-orange: #ff6b35;
+            --psychedelic-green: #00ff88;
+            --gold: #ffd700;
+            --white: #ffffff;
+            --gray: #a0a0a0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--noir-black);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Psychedelic Background Animation */
+        .psychedelic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.15;
+            background: 
+                radial-gradient(circle at 20% 50%, var(--psychedelic-pink) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, var(--psychedelic-cyan) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, var(--psychedelic-yellow) 0%, transparent 50%),
+                radial-gradient(circle at 90% 10%, var(--psychedelic-orange) 0%, transparent 50%);
+            animation: psychedelicPulse 15s ease-in-out infinite;
+        }
+
+        @keyframes psychedelicPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(5deg); }
+        }
+
+        /* Header/Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 2px solid var(--psychedelic-cyan);
+            box-shadow: 0 4px 20px rgba(0, 245, 255, 0.3);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--psychedelic-pink), var(--psychedelic-cyan), var(--psychedelic-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--psychedelic-pink), var(--psychedelic-cyan));
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 5% 4rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            text-align: center;
+        }
+
+        .hero-eyebrow {
+            font-size: 1rem;
+            color: var(--psychedelic-cyan);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { text-shadow: 0 0 10px var(--psychedelic-cyan); }
+            50% { text-shadow: 0 0 20px var(--psychedelic-cyan), 0 0 30px var(--psychedelic-cyan); }
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--white), var(--psychedelic-cyan), var(--psychedelic-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(0, 245, 255, 0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--psychedelic-pink), var(--psychedelic-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .live-activity {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--psychedelic-cyan);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 2rem auto;
+            max-width: 600px;
+            backdrop-filter: blur(10px);
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .pulse-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--psychedelic-green);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.3); opacity: 0.7; }
+        }
+
+        /* CTA Buttons */
+        .cta-group {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--psychedelic-pink), var(--psychedelic-orange));
+            color: var(--white);
+            padding: 1.2rem 3rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(255, 0, 110, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 0, 110, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--psychedelic-cyan);
+            padding: 1.2rem 3rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: 2px solid var(--psychedelic-cyan);
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--psychedelic-cyan);
+            color: var(--noir-black);
+            transform: translateY(-3px);
+        }
+
+        /* Trust Section */
+        .trust-section {
+            padding: 4rem 5%;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .trust-section h3 {
+            font-size: 0.9rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+        }
+
+        .logo-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .company-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--gray);
+            opacity: 0.6;
+            transition: all 0.3s;
+        }
+
+        .company-logo:hover {
+            opacity: 1;
+            color: var(--psychedelic-cyan);
+        }
+
+        /* AI Feature Cards */
+        .ai-section {
+            padding: 5rem 5%;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--psychedelic-cyan), var(--psychedelic-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .ai-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .ai-card {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.1), rgba(0, 245, 255, 0.1));
+            border: 2px solid transparent;
+            border-radius: 20px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+            backdrop-filter: blur(10px);
+        }
+
+        .ai-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, var(--psychedelic-pink), var(--psychedelic-cyan), var(--psychedelic-yellow));
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .ai-card:hover::before {
+            opacity: 1;
+        }
+
+        .ai-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(255, 0, 110, 0.4);
+        }
+
+        .ai-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .ai-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--psychedelic-cyan);
+        }
+
+        .ai-card p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .feature-list li {
+            padding: 0.5rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--white);
+        }
+
+        .feature-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--psychedelic-pink);
+            font-weight: bold;
+        }
+
+        .ai-demo {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .demo-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--psychedelic-cyan);
+            border-radius: 8px;
+            padding: 1rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .demo-result {
+            background: rgba(0, 245, 255, 0.1);
+            border-left: 3px solid var(--psychedelic-cyan);
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .demo-result.active {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Success Stories */
+        .success-section {
+            padding: 5rem 5%;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .success-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .success-card {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .success-card:hover {
+            border-color: var(--psychedelic-pink);
+            transform: translateY(-5px);
+        }
+
+        .success-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--psychedelic-pink), var(--psychedelic-cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .success-info h4 {
+            color: var(--white);
+            margin-bottom: 0.3rem;
+        }
+
+        .success-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .transformation {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            font-size: 1.2rem;
+        }
+
+        .before {
+            color: var(--gray);
+        }
+
+        .arrow {
+            color: var(--psychedelic-green);
+            font-size: 1.5rem;
+        }
+
+        .after {
+            color: var(--psychedelic-green);
+            font-weight: bold;
+        }
+
+        /* Progress Gamification */
+        .gamification-section {
+            padding: 5rem 5%;
+        }
+
+        .progress-card {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--psychedelic-cyan);
+            border-radius: 20px;
+            padding: 3rem;
+        }
+
+        .progress-bar-container {
+            margin: 2rem 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar {
+            height: 30px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--psychedelic-pink), var(--psychedelic-cyan));
+            border-radius: 15px;
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 1rem;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .badges {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .badge {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid var(--psychedelic-yellow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            background: rgba(255, 190, 11, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .badge.locked {
+            border-color: var(--gray);
+            opacity: 0.3;
+        }
+
+        .badge:not(.locked):hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 30px var(--psychedelic-yellow);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 5%;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.2), rgba(0, 245, 255, 0.2));
+        }
+
+        .cta-section h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .scarcity-text {
+            color: var(--psychedelic-yellow);
+            font-size: 1.2rem;
+            margin: 1rem 0;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--psychedelic-cyan);
+        }
+
+        /* Exit Intent Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--noir-charcoal);
+            border: 2px solid var(--psychedelic-cyan);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .stats-bar {
+                gap: 1.5rem;
+            }
+
+            .ai-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="psychedelic-bg"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">South Asian Success</div>
+        <ul class="nav-links">
+            <li><a href="#ai-tools">AI Tools</a></li>
+            <li><a href="#success-stories">Success Stories</a></li>
+            <li><a href="#community">Community</a></li>
+            <li><a href="#join">Join Now</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-eyebrow">Real People. Real Results.</div>
+            <h1>From $75K to $185K<br>in 18 Months</h1>
+            <p class="hero-subtitle">Join 2,347 South Asian professionals who broke through the career ceiling</p>
+
+            <div class="stats-bar">
+                <div class="stat">
+                    <div class="stat-number">2,347</div>
+                    <div class="stat-label">Active Members</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">$12.4M+</div>
+                    <div class="stat-label">Salary Increases</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">89%</div>
+                    <div class="stat-label">Success Rate</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">4.9/5</div>
+                    <div class="stat-label">Member Rating</div>
+                </div>
+            </div>
+
+            <div class="live-activity">
+                <div class="activity-item">
+                    <div class="pulse-dot"></div>
+                    <span>127 members online now</span>
+                </div>
+                <div class="activity-item">
+                    <div class="pulse-dot"></div>
+                    <span>43 mentorship sessions this week</span>
+                </div>
+                <div class="activity-item">
+                    <div class="pulse-dot"></div>
+                    <span>12 job offers received today</span>
+                </div>
+            </div>
+
+            <div class="cta-group">
+                <button class="btn-primary" onclick="scrollToAI()">Find Your Career Twin (Free AI)</button>
+                <button class="btn-secondary" onclick="scrollToSuccess()">Watch Success Stories</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="trust-section">
+        <h3>Trusted by professionals at</h3>
+        <div class="logo-grid">
+            <div class="company-logo">GOOGLE</div>
+            <div class="company-logo">MICROSOFT</div>
+            <div class="company-logo">AMAZON</div>
+            <div class="company-logo">META</div>
+            <div class="company-logo">APPLE</div>
+            <div class="company-logo">NETFLIX</div>
+        </div>
+    </section>
+
+    <!-- AI Features Section -->
+    <section class="ai-section" id="ai-tools">
+        <h2 class="section-title">AI-Powered Career Tools</h2>
+        <p class="section-subtitle">Find your path. Match with your tribe. Transform your career.</p>
+
+        <div class="ai-cards">
+            <!-- AI Feature #1: Success Story Matcher -->
+            <div class="ai-card">
+                <div class="ai-icon">🎯</div>
+                <h3>AI Success Story Matcher</h3>
+                <p>See yourself in others' success. Our AI finds 3-5 professionals with backgrounds similar to yours who've already made it.</p>
+                
+                <ul class="feature-list">
+                    <li>Match by experience, education & goals</li>
+                    <li>See before/after salaries & timelines</li>
+                    <li>Learn exact strategies they used</li>
+                    <li>Connect directly with your matches</li>
+                </ul>
+
+                <div class="ai-demo">
+                    <input type="text" class="demo-input" id="matcher-input" placeholder="Enter your current role (e.g., Software Engineer at TCS)">
+                    <input type="text" class="demo-input" placeholder="Years of experience (e.g., 5)">
+                    <input type="text" class="demo-input" placeholder="Target company (e.g., Google)">
+                    <button class="btn-primary" style="width: 100%; margin-top: 1rem;" onclick="showMatcherResults()">Find My Matches</button>
+                    
+                    <div class="demo-result" id="matcher-result">
+                        <h4 style="color: var(--psychedelic-cyan); margin-bottom: 1rem;">✨ We found 5 people like you!</h4>
+                        <p><strong>Priya S.</strong> - SDE at Infosys → Senior SDE at Amazon</p>
+                        <p style="color: var(--psychedelic-green);">$65K → $155K in 14 months</p>
+                        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Strategy: LeetCode mastery + system design + 3 mock interviews</p>
+                        <hr style="margin: 1rem 0; border-color: rgba(255,255,255,0.2);">
+                        <p style="font-size: 0.9rem; color: var(--psychedelic-yellow);">🔓 Unlock 4 more matches + connect directly</p>
+                    </div>
+                </div>
+
+                <button class="btn-secondary" style="width: 100%; margin-top: 1rem;">Get Full Access</button>
+            </div>
+
+            <!-- AI Feature #2: Community Matching Algorithm -->
+            <div class="ai-card">
+                <div class="ai-icon">🤝</div>
+                <h3>AI Community Matcher</h3>
+                <p>Stop scrolling through thousands of strangers. Find your crew of 8-15 people climbing the same mountain.</p>
+                
+                <ul class="feature-list">
+                    <li>Match by career goals & target roles</li>
+                    <li>Same industry & experience level</li>
+                    <li>Similar location & visa journeys</li>
+                    <li>Shared interests & side hustles</li>
+                </ul>
+
+                <div class="ai-demo">
+                    <input type="text" class="demo-input" placeholder="What's your career goal? (e.g., FAANG PM)">
+                    <input type="text" class="demo-input" placeholder="Your industry (e.g., FinTech)">
+                    <input type="text" class="demo-input" id="community-input" placeholder="Location (e.g., Bay Area)">
+                    <button class="btn-primary" style="width: 100%; margin-top: 1rem;" onclick="showCommunityResults()">Find My Tribe</button>
+                    
+                    <div class="demo-result" id="community-result">
+                        <h4 style="color: var(--psychedelic-cyan); margin-bottom: 1rem;">🎉 Your Perfect Group: "Bay Area PM Climbers"</h4>
+                        <p><strong>12 members</strong> with similar goals</p>
+                        <p style="margin-top: 0.5rem;">📍 All in Bay Area | 🎯 All targeting PM roles at FAANG</p>
+                        <p style="margin-top: 0.5rem;">💼 4-7 years experience | 🚀 3 landed offers this month</p>
+                        <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--gray);">Recent activity: Mock interview session yesterday, Resume review Thursday, Referral sharing daily</p>
+                        <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--psychedelic-yellow);">🔓 Join group to participate</p>
+                    </div>
+                </div>
+
+                <button class="btn-secondary" style="width: 100%; margin-top: 1rem;">Join My Group</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories Section -->
+    <section class="success-section" id="success-stories">
+        <h2 class="section-title">Real Transformations</h2>
+        <p class="section-subtitle">These aren't fairy tales. These are real people who made it happen.</p>
+
+        <div class="success-grid">
+            <div class="success-card">
+                <div class="success-profile">
+                    <div class="avatar">RS</div>
+                    <div class="success-info">
+                        <h4>Raj Sharma</h4>
+                        <p>IIT Delhi → Google Cloud</p>
+                    </div>
+                </div>
+                <div class="transformation">
+                    <span class="before">$72K</span>
+                    <span class="arrow">→</span>
+                    <span class="after">$172K</span>
+                </div>
+                <p style="color: var(--gray); margin-top: 1rem;">
+                    "I was stuck at a service company for 6 years. The community gave me the confidence and exact roadmap to land at Google. Changed my family's life."
+                </p>
+                <p style="color: var(--psychedelic-cyan); margin-top: 1rem; font-size: 0.9rem;">✓ Timeline: 16 months</p>
+            </div>
+
+            <div class="success-card">
+                <div class="success-profile">
+                    <div class="avatar">PK</div>
+                    <div class="success-info">
+                        <h4>Priya Kapoor</h4>
+                        <p>Non-Tech → Product Manager</p>
+                    </div>
+                </div>
+                <div class="transformation">
+                    <span class="before">$55K</span>
+                    <span class="arrow">→</span>
+                    <span class="after">$145K</span>
+                </div>
+                <p style="color: var(--gray); margin-top: 1rem;">
+                    "No CS degree. Came from marketing. The mentors showed me it's possible. Now I'm a PM at a unicorn startup. Dreams do come true."
+                </p>
+                <p style="color: var(--psychedelic-cyan); margin-top: 1rem; font-size: 0.9rem;">✓ Timeline: 11 months</p>
+            </div>
+
+            <div class="success-card">
+                <div class="success-profile">
+                    <div class="avatar">AM</div>
+                    <div class="success-info">
+                        <h4>Arjun Mehta</h4>
+                        <p>H1B → Green Card + Amazon</p>
+                    </div>
+                </div>
+                <div class="transformation">
+                    <span class="before">$95K</span>
+                    <span class="arrow">→</span>
+                    <span class="after">$215K</span>
+                </div>
+                <p style="color: var(--gray); margin-top: 1rem;">
+                    "Visa anxiety was killing me. Found people who'd been there. They guided me through Amazon interview while my green card was processing. Life-changing."
+                </p>
+                <p style="color: var(--psychedelic-cyan); margin-top: 1rem; font-size: 0.9rem;">✓ Timeline: 22 months</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gamification Section -->
+    <section class="gamification-section">
+        <h2 class="section-title">Track Your Journey</h2>
+        <p class="section-subtitle">Every step forward is celebrated. Watch yourself grow.</p>
+
+        <div class="progress-card">
+            <h3 style="margin-bottom: 2rem; color: var(--psychedelic-cyan);">Your Career Transformation Progress</h3>
+
+            <div class="progress-bar-container">
+                <div class="progress-label">
+                    <span>Profile Completion</span>
+                    <span>60%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 60%;">60%</div>
+                </div>
+            </div>
+
+            <div class="progress-bar-container">
+                <div class="progress-label">
+                    <span>Skills Assessment</span>
+                    <span>40%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 40%;">40%</div>
+                </div>
+            </div>
+
+            <div class="progress-bar-container">
+                <div class="progress-label">
+                    <span>Network Building</span>
+                    <span>25%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 25%;">25%</div>
+                </div>
+            </div>
+
+            <h4 style="margin-top: 3rem; margin-bottom: 1rem; text-align: center;">Unlock Achievement Badges</h4>
+            <div class="badges">
+                <div class="badge">🎯</div>
+                <div class="badge">📝</div>
+                <div class="badge locked">🎤</div>
+                <div class="badge locked">💰</div>
+                <div class="badge locked">👑</div>
+            </div>
+            <p style="text-align: center; margin-top: 1rem; color: var(--gray); font-size: 0.9rem;">
+                Resume Reviewed • Profile Complete • Interview Pro (Locked) • Salary Master (Locked) • Career Leader (Locked)
+            </p>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="cta-section" id="join">
+        <h2>Your Career Transformation<br>Starts Today</h2>
+        <p class="scarcity-text">⚡ Only 23 mentorship slots left this month</p>
+        <p style="color: var(--gray); margin: 1rem 0;">Join the community that's redefining South Asian success in tech</p>
+        <div class="cta-group">
+            <button class="btn-primary" style="font-size: 1.3rem; padding: 1.5rem 4rem;">Get Started Free</button>
+        </div>
+        <p style="color: var(--gray); margin-top: 2rem; font-size: 0.9rem;">No credit card required • Cancel anytime • 30-day money-back guarantee</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-links">
+            <a href="#">About</a>
+            <a href="#">Success Stories</a>
+            <a href="#">Resources</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+        </div>
+        <p>© 2026 South Asian Success. Empowering careers, one professional at a time.</p>
+    </footer>
+
+    <!-- Exit Intent Modal -->
+    <div class="modal" id="exit-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <h2 style="color: var(--psychedelic-cyan); margin-bottom: 1rem;">Wait! Before You Go...</h2>
+            <p style="margin-bottom: 2rem;">Let AI analyze your career potential in 2 minutes</p>
+            <input type="text" class="demo-input" placeholder="Your email">
+            <button class="btn-primary" style="width: 100%; margin-top: 1rem;">Get My Free Career Report</button>
+            <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--gray);">Join 2,347 professionals who discovered their path</p>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling
+        function scrollToAI() {
+            document.getElementById('ai-tools').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToSuccess() {
+            document.getElementById('success-stories').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // AI Demo Results
+        function showMatcherResults() {
+            const result = document.getElementById('matcher-result');
+            result.classList.add('active');
+        }
+
+        function showCommunityResults() {
+            const result = document.getElementById('community-result');
+            result.classList.add('active');
+        }
+
+        // Exit Intent Detection
+        let exitIntentShown = false;
+        document.addEventListener('mouseleave', (e) => {
+            if (e.clientY <= 0 && !exitIntentShown) {
+                document.getElementById('exit-modal').classList.add('active');
+                exitIntentShown = true;
+            }
+        });
+
+        function closeModal() {
+            document.getElementById('exit-modal').classList.remove('active');
+        }
+
+        // Progress bar animation on scroll
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const progressBars = entry.target.querySelectorAll('.progress-fill');
+                    progressBars.forEach(bar => {
+                        bar.style.width = bar.style.width;
+                    });
+                }
+            });
+        }, observerOptions);
+
+        const gamificationSection = document.querySelector('.gamification-section');
+        if (gamificationSection) {
+            observer.observe(gamificationSection);
+        }
+
+        // Animate stats on scroll
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideIn 0.6s ease';
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('.stat').forEach(stat => {
+            statsObserver.observe(stat);
+        });
+    </script>
+</body>
+</html>
